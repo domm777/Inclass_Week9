@@ -1,0 +1,6 @@
+@MN_APIGateWay_HostAddress = http://localhost:5062
+
+GET {{MN_APIGateWay_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
