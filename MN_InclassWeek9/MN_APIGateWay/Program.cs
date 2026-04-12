@@ -1,3 +1,7 @@
+using MN_APIGateWay.MiddleWare;
+using Shared;
+using Shared.Exceptions;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -11,8 +15,6 @@ builder.Services
     .AddReverseProxy()
     .LoadFromConfig(builder.Configuration.GetSection("ReverseProxy"));
 
-
-
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -20,6 +22,13 @@ if (app.Environment.IsDevelopment()) {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+// global exception middleware class lib
+app.UseMiddleware<GlobalExceptionMiddleware>();
+
+// gateway specific middlewares
+app.UseMiddleware<ApiKeyMiddleware>();
+app.UseMiddleware<GatewayOnlyMiddleware>();
 
 app.UseHttpsRedirection();
 

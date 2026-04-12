@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace MN_ServiceB.Controllers {
     [ApiController]
-    [Route("[controller]")]
+    [Route("api/service-b/[controller]")]
     public class WeatherForecastController : ControllerBase {
         private static readonly string[] Summaries = new[]
         {
